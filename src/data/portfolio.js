@@ -72,6 +72,18 @@ export const certifications = [
     linkUrl: 'https://www.credly.com/badges/2e996661-2393-4397-99f5-49fb2f83b5ce/public_url',
   },
   {
+    id: 'toeic-speaking',
+    name: 'TOEIC Speaking',
+    label: 'IH (150)',
+    date: '2025.12',
+  },
+  {
+    id: 'toeic',
+    name: 'TOEIC',
+    label: '900',
+    date: '2025.11',
+  },
+  {
     id: 'info-proc',
     name: '정보처리기사',
     label: 'Pass',
@@ -82,18 +94,6 @@ export const certifications = [
     name: 'SQLD',
     label: 'Pass',
     date: '2025.09',
-  },
-  {
-    id: 'toeic',
-    name: 'TOEIC',
-    label: '900',
-    date: '2025.11',
-  },
-  {
-    id: 'toeic-speaking',
-    name: 'TOEIC Speaking',
-    label: 'IH (150)',
-    date: '2025.12',
   },
 ];
 
@@ -176,7 +176,7 @@ const projectEntries = [
     ],
     technologies: ['React', 'Vite', 'Firebase Firestore', 'Google Apps Script', 'Google Sheets', 'face-api.js', 'Vercel'],
     githubUrls: {
-      repository: 'https://github.com/PanicAthe/raim-visitor-checkin'
+      repository: 'https://github.com/PanicAthe/RAIM-CheckIn'
     }
   },
   {
@@ -255,8 +255,9 @@ const projectEntries = [
     ],
     technologies: ['Spring Legacy', 'Servlet', 'MyBatis', 'OracleDB', 'Tomcat', 'Postman', 'AWS', 'JSP', 'HTML', 'CSS', 'JavaScript', 'jQuery', 'Groq AI', 'Iamport', 'SOLAPI', 'GitHub', 'Notion','Figma',  'Slack', 'Swagger', 'Python', 'Java', 'Git', 'Oracle', 'Docker', 'Chart.js'],
     githubUrls: {
-      organization: 'https://github.com/4-team-project/takku',
-      aiApi: 'https://github.com/4-team-project/takku-ai-api'
+      organization: 'https://github.com/takku-project',
+      backend: 'https://github.com/takku-project/takku',
+      aiApi: 'https://github.com/takku-project/takku-ai-api'
     }
   },
   {
@@ -288,7 +289,11 @@ const projectEntries = [
       '팀장으로 프로젝트를 리딩하며 요구사항 관리, 일정 조율, 기술 의사결정 경험 축적',
       '인증·인가, 데이터 모델링, 성능 개선, 배포까지 포함한 백엔드 전반 설계'
     ],
-    technologies: ['Spring Boot', 'JPA', 'Java', 'Spring Security', 'GitHub', 'Postman', 'Git', 'Notion', 'MySQL', 'Redis', 'JWT', 'AWS', 'AWS EC2', 'AWS RDS']
+    technologies: ['Spring Boot', 'JPA', 'Java', 'Spring Security', 'GitHub', 'Postman', 'Git', 'Notion', 'MySQL', 'Redis', 'JWT', 'AWS', 'AWS EC2', 'AWS RDS'],
+    githubUrls: {
+      organization: 'https://github.com/INU-ATLANTIS',
+      backend: 'https://github.com/INU-ATLANTIS/ATLANTIS-SERVER'
+    }
   },
 ];
 
