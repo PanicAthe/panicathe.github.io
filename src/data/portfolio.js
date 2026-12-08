@@ -126,7 +126,7 @@ const projectEntries = [
     id: 6,
     name: '포코피아(Focopia) - 함께 집중하는 3D 온라인 스터디 카페',
     period: '2026.07 ~ 현재',
-    highlight: 'App Store 생산성 무료 64위 · 평점 4.9', // 메인 카드에 보여줄 대표 성과 한 줄
+    highlight: 'App Store 생산성 무료 iPad 21위 · iPhone 26위', // 메인 카드에 보여줄 대표 성과 한 줄
     cardTheme: 'white', // 메인 카드 색 (klein·ink·white·stone 중 하나, 없으면 순서대로 순환)
     thumbnailUrl: '/images/projects/focopia/cover.webp',
     cardImageUrl: '/images/projects/cards/focopia.webp', // 메인 카드용 경량 썸네일
@@ -135,19 +135,23 @@ const projectEntries = [
     websiteUrl: 'https://www.focopia.com/',
     overview: '친구와 3D 공간에 모여 각자의 할 일에 집중하는 온라인 스터디 카페 앱입니다. 아바타로 서로의 집중 상태를 나누고, 쌓인 집중 시간은 기록과 꾸미기 보상으로 돌려줍니다. AI·SW마에스트로 팀 프로젝트로 시작해 2026년 10월 iOS·Android로 출시하고 운영하고 있습니다.',
     role: [
-      '서버·클라이언트·인프라 전반 기여: 백엔드 PR 207건, Web·iOS·Android 클라이언트 PR 178건 머지',
-      '실시간 스터디룸: WebRTC(P2P·TURN)와 SSE 폴백으로 상태·채팅 전송을 세 플랫폼에 통일하고, 연결 경로·품질 지표를 수집해 재연결과 복구 개선',
+      '백엔드·인프라 주도: 3인 팀에서 서버 커밋의 88%를 맡고 클라이언트까지 개발 — 백엔드 PR 213건, Web·iOS·Android 클라이언트 PR 189건 머지',
+      '실시간 스터디룸: 기기 간 WebRTC 직접 연결을 기본으로, 막히면 Cloudflare TURN 중계, 그래도 안 되면 서버 SSE 중계로 넘어가는 3단계 전송을 세 플랫폼에 통일',
+      '서버 중계 최소화: 직접 연결에 실패한 쌍에게만 서버가 상태를 중계하도록 바꿔 대체 전송량을 약 1/50로 축소',
+      'TURN 비용 관리: 연결 경로와 사용량을 15분 단위로 집계하고, 월 사용량이 상한에 가까워지면 경보 후 신규 발급을 막는 비용 가드 구성',
       '결제·재화: 두 가지 재화의 원자적 구매와 Apple·Google 인앱 결제 정산, 환불 상계 처리 구현',
+      'DB 최적화: 방 입장·세션 종료 등 핵심 경로의 SQL 수를 절반 이하로 줄여 DB 왕복 축소',
       '운영 인프라: Terraform으로 AWS 운영 환경(ECS, RDS, Valkey)을 관리하고 CircleCI 자동 배포와 Datadog 관측·경보 구성',
-      '비용 최적화: 테스트 인프라 가동 시간 스케줄링과 운영 작업 사양 조정으로 클라우드 비용 절감',
+      '비용 최적화: 실측 CPU 사용률을 근거로 운영 서버 사양을 절반으로 줄이고, 테스트 서버는 하루 15시간만 가동',
       '클라이언트: iOS·Android·Web 화면과 Unity 3D 스터디룸 연동, 캐시 재사용으로 중복 API 조회 축소'
     ],
     learnings: [
-      '2026년 10월 출시 후 App Store 생산성 무료 차트 64위 (2026.11.15, 한국)',
-      'App Store 평점 4.9 (15개), Google Play 1천+ 다운로드',
-      'iOS·Android·Web 세 플랫폼과 AWS 운영 환경을 팀이 직접 출시하고 운영'
+      '2026년 10월 출시 후 추정 다운로드 1.1만+ (2026.12.8 기준)',
+      '앱 서버를 거치는 실시간 전송은 1%뿐, 나머지 99%는 WebRTC(P2P·TURN)로 전달',
+      'App Store 생산성 무료 차트 iPad 21위 · iPhone 26위 (2026.11.30, 한국)',
+      'App Store 평점 4.9 (15개)'
     ],
-    technologies: ['Java', 'Spring Boot', 'AWS', 'Terraform', 'PostgreSQL', 'Valkey', 'WebRTC', 'SSE', 'Swift', 'Kotlin', 'React', 'Unity', 'CircleCI', 'Datadog', 'Firebase']
+    technologies: ['Java', 'Spring Boot', 'AWS', 'Terraform', 'PostgreSQL', 'Valkey', 'WebRTC', 'SSE', 'Swift', 'Kotlin', 'React', 'Unity', 'CircleCI', 'Datadog', 'Cloudflare', 'Firebase']
   },
   {
     id: 4,

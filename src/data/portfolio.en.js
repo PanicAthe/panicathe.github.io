@@ -69,21 +69,25 @@ export const projectsEn = {
   6: {
     name: 'Focopia - A 3D online study café for focusing together',
     period: '2026.07 ~ Present',
-    highlight: '#64 in App Store Free Productivity · 4.9 rating',
+    highlight: '#21 on iPad · #26 on iPhone in App Store Free Productivity',
     overview:
       'An online study café app where friends gather in a 3D space to focus on their own tasks. Avatars show each other’s focus status, and focus time turns into records and customization rewards. It started as an AI·SW Maestro team project and launched on iOS and Android in October 2026, where it is in live operation.',
     role: [
-      'Contributed across server, clients, and infrastructure: 207 merged backend PRs and 178 merged Web/iOS/Android client PRs',
-      'Real-time study rooms: Unified status and chat delivery across three platforms with WebRTC (P2P/TURN) and an SSE fallback, and collected connection-path and quality metrics to improve reconnection and recovery',
+      'Led backend and infrastructure: Wrote 88% of the server commits on a three-person team and also built the clients — 213 merged backend PRs and 189 merged Web/iOS/Android client PRs',
+      'Real-time study rooms: Unified a three-tier transport across three platforms — direct WebRTC between devices first, Cloudflare TURN relay when that is blocked, and server SSE relay as the last resort',
+      'Minimal server relay: Relayed state through the server only for the peer pairs that failed to connect directly, cutting fallback traffic to about 1/50',
+      'TURN cost control: Aggregated connection paths and usage every 15 minutes, with a cost guard that alerts near the monthly cap and then stops issuing new credentials',
       'Payments: Built atomic purchases with two in-app currencies, Apple/Google in-app purchase settlement, and refund offsetting',
+      'Database: Cut the SQL statements on hot paths such as joining a room and ending a session by more than half',
       'Production infrastructure: Managed the AWS production environment (ECS, RDS, Valkey) with Terraform, and set up CircleCI deployment and Datadog monitoring and alerts',
-      'Cost optimization: Cut cloud costs by scheduling test-infrastructure uptime and right-sizing production tasks',
+      'Cost optimization: Halved production server size based on measured CPU usage, and ran the test server only 15 hours a day',
       'Clients: Built iOS, Android, and Web screens integrated with the Unity 3D study room, and reused caches to cut duplicate API calls',
     ],
     learnings: [
-      'Reached #64 on the App Store free Productivity chart after the October 2026 launch (Korea, 2026.11.15)',
-      '4.9 App Store rating (15 ratings) and 1K+ Google Play downloads',
-      'Launched and now operate iOS, Android, and Web apps and the AWS production environment as a team',
+      'An estimated 11K+ downloads since the October 2026 launch (as of 2026.12.8)',
+      'Only 1% of real-time messages go through the app server — the other 99% go over WebRTC (P2P/TURN)',
+      'Peaked at #21 on iPad and #26 on iPhone in the App Store free Productivity chart (Korea, 2026.11.30)',
+      '4.9 App Store rating (15 ratings)',
     ],
   },
   4: {
