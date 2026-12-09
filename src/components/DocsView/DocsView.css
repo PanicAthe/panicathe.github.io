@@ -298,13 +298,17 @@ body[data-design='docs'] {
 
 .docs-featured__top {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
 }
 
+/* 썸네일은 원본(16:9)에 맞춘 가로 비율로, 카드 안쪽 여백에 둔다 */
 .docs-featured__image {
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
+  width: calc(100% - 24px);
+  margin: 24px 0 24px 24px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #EEF1F4;
   object-fit: cover;
 }
 
@@ -330,7 +334,7 @@ body[data-design='docs'] {
 }
 
 .docs-featured__subtitle {
-  margin-left: 8px;
+  display: block;
   font-weight: 400;
   font-size: 15px;
   color: var(--docs-muted);
@@ -422,7 +426,7 @@ body[data-design='docs'] {
 
 .docs-row__head {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1.3fr) minmax(0, 1fr) 20px;
+  grid-template-columns: 112px minmax(0, 1.3fr) minmax(0, 1fr) 20px;
   gap: 20px;
   align-items: center;
   width: 100%;
@@ -442,8 +446,9 @@ body[data-design='docs'] {
 }
 
 .docs-row__image {
-  width: 96px;
-  height: 64px;
+  width: 112px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 8px;
   background: #EEF1F4;
   object-fit: cover;
@@ -653,7 +658,7 @@ body[data-design='docs'] {
   }
 
   .docs-featured__top {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
   }
 }
 
@@ -705,8 +710,8 @@ body[data-design='docs'] {
   }
 
   .docs-featured__image {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
+    width: calc(100% - 40px);
+    margin: 20px 20px 0;
   }
 
   .docs-case {
@@ -719,15 +724,14 @@ body[data-design='docs'] {
   }
 
   .docs-row__head {
-    grid-template-columns: 72px minmax(0, 1fr) 16px;
+    grid-template-columns: 96px minmax(0, 1fr) 16px;
     gap: 14px;
     padding: 14px 16px;
   }
 
   .docs-row__image {
     grid-row: 1 / span 2;
-    width: 72px;
-    height: 52px;
+    width: 96px;
   }
 
   .docs-row__result {
@@ -757,11 +761,6 @@ body[data-design='docs'] {
 
   .docs-overview__headline {
     font-size: 23px;
-  }
-
-  .docs-featured__subtitle {
-    display: block;
-    margin-left: 0;
   }
 
   /* 좁은 화면에서는 작은 썸네일을 빼고 글자에 폭을 모두 준다 */

@@ -79,6 +79,7 @@ const ko = {
     noRepo: '공개된 저장소가 없는 프로젝트예요.',
     notFound: '프로젝트를 찾을 수 없어요',
     goHome: '메인으로 가기 →',
+    nextLabel: '다음 프로젝트',
     title: (title) => `${title} — 최은진`,
   },
   lightbox: {
@@ -168,6 +169,7 @@ const en = {
     noRepo: 'This project has no public repository.',
     notFound: 'Project not found',
     goHome: 'Go to home →',
+    nextLabel: 'Next project',
     title: (title) => `${title} — Eunjin Choi`,
   },
   lightbox: {

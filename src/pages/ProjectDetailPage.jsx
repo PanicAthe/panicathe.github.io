@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import LanguageSwitch from '../components/LanguageSwitch/LanguageSwitch';
 import Lightbox from '../components/Lightbox/Lightbox';
+import { useDesign } from '../contexts/DesignContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { MediaThumbs, ProjectLinks, ProjectResults, ProjectRoles, ProjectStack } from '../components/ProjectSections/ProjectSections';
 import { getLinkProps, getPoster, getProjectView, isVideo, splitName } from '../utils/project';
@@ -13,6 +14,9 @@ function ProjectDetailPage({ projects = [] }) {
   const { projectId } = useParams();
   const navigate = useNavigate();
   const { t, localePath } = useLanguage();
+  // 문서형으로 보고 있었다면 상세 화면도 같은 톤(밝은 회색 바탕·흰 카드·차분한 파랑)으로 보여준다
+  const { design } = useDesign();
+  const isDocs = design === 'docs';
   const [mediaIndex, setMediaIndex] = useState(0);
   const [lightboxMedia, setLightboxMedia] = useState(null);
   const closeLightbox = useCallback(() => setLightboxMedia(null), []);
@@ -40,7 +44,7 @@ function ProjectDetailPage({ projects = [] }) {
 
   if (!project) {
     return (
-      <main className="case case--empty">
+      <main className={`case case--empty${isDocs ? ' case--docs' : ''}`}>
         <p className="case__eyebrow">[ 404 ]</p>
         <h1 className="case__title">{t.detail.notFound}</h1>
         <Link to={localePath('/')} className="case__btn case__btn--primary">
@@ -57,7 +61,7 @@ function ProjectDetailPage({ projects = [] }) {
   const currentMedia = media[mediaIndex];
 
   return (
-    <div className="case">
+    <div className={`case${isDocs ? ' case--docs' : ''}`}>
       <nav className="case__bar" aria-label={t.detail.nav}>
         <button type="button" className="case__btn" onClick={goBack}>
           {t.detail.back}
@@ -67,7 +71,7 @@ function ProjectDetailPage({ projects = [] }) {
         </Link>
         <div className="case__bar-end">
           <LanguageSwitch />
-          <Link to={localePath(`/project/${next.id}`)} className="case__btn case__btn--ink">
+          <Link to={localePath(`/project/${next.id}`)} className="case__btn case__btn--ink case__bar-next">
             {t.detail.next(nextTitle)}
           </Link>
         </div>
@@ -75,7 +79,11 @@ function ProjectDetailPage({ projects = [] }) {
 
       <header className="case__hero">
         <div>
-          <p className="case__eyebrow">[ CASE STUDY{subtitle ? ` — ${subtitle}` : ''} ]</p>
+          {isDocs ? (
+            subtitle && <p className="case__eyebrow">{subtitle}</p>
+          ) : (
+            <p className="case__eyebrow">[ CASE STUDY{subtitle ? ` — ${subtitle}` : ''} ]</p>
+          )}
           <h1 className={`case__title${view.isLongTitle ? ' case__title--long' : ''}`}>
             {title}
             <span className="case__dot">.</span>
@@ -97,7 +105,7 @@ function ProjectDetailPage({ projects = [] }) {
           {coreTechs.length > 0 && (
             <div>
               <dt>{t.detail.coreStack}</dt>
-              <dd>{coreTechs.slice(0, 4).join(' · ')}</dd>
+              <dd>{coreTechs.slice(0, 4).join('\u00A0· ')}</dd>
             </div>
           )}
           {(websiteUrl || repos.length > 0) && (
@@ -184,7 +192,7 @@ function ProjectDetailPage({ projects = [] }) {
       </div>
 
       <footer className="case__next">
-        <p className="case__eyebrow">[ NEXT PROJECT ]</p>
+        <p className="case__eyebrow">{isDocs ? t.detail.nextLabel : '[ NEXT PROJECT ]'}</p>
         <Link to={localePath(`/project/${next.id}`)} className="case__next-link">
           {nextTitle} <span aria-hidden="true">→</span>
         </Link>
