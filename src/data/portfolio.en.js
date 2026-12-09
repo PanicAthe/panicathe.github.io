@@ -5,9 +5,37 @@
 
 export const profileEn = {
   name: 'Eunjin Choi',
+  docs: {
+    headline: 'I design and run real-time\nservices that stay connected',
+    lead: 'The easier building gets, the more it matters to ask what to build and why.',
+    facts: [
+      { label: 'AI·SW Maestro, 17th', value: 'Excellent Trainee · Top 10%' },
+      { label: 'Focopia', value: '11K+ downloads · #26 on iPhone' },
+      { label: 'Core stack', value: 'Spring Boot · AWS · Terraform' },
+      { label: 'Education', value: 'B.S. Computer Science, INU' },
+    ],
+    skills: [
+      { title: 'Problem framing', projectIds: [6], description: 'Narrowed 18 candidate features to 8 with a spec and IA before building' },
+      { title: 'Real-time', projectIds: [6], description: 'P2P → TURN → SSE three-tier transport, only 1% through the server' },
+      { title: 'Infra · Cost', projectIds: [6], description: 'Ran AWS with Terraform and halved server size based on measurements' },
+      { title: 'DB · Performance', projectIds: [3, 6], description: 'Comment API 0.271s → 0.033s with indexes and caching' },
+    ],
+  },
 };
 
 export const awardsEn = {
+  'swm-excellent-project': {
+    name: 'AI·SW Maestro Busan, 17th cohort',
+    label: '🏅 Certified Excellent Project',
+    project: 'Focopia',
+    description: 'Focopia was certified as an excellent project in the final program evaluation',
+  },
+  'swm-excellent-trainee': {
+    name: 'AI·SW Maestro Busan, 17th cohort',
+    label: '🏅 Certified Excellent Trainee',
+    project: 'Top 10% of the cohort',
+    description: 'Certified as a top-10% trainee based on project results and program evaluation',
+  },
   'shinhan-best': {
     name: 'Shinhan DS Finance SW Academy',
     label: '🥇 Top Prize',
@@ -25,8 +53,8 @@ export const awardsEn = {
 export const educationEn = {
   'ai-sw-maestro-busan-17': {
     name: 'AI·SW Maestro Busan, 17th cohort',
-    label: 'In progress',
-    date: '2026.05 ~ Present',
+    label: 'Completed · Excellent Trainee',
+    date: '2026.05 ~ 2026.12',
     description: 'Built, launched, and now operating Focopia as a team project',
   },
   'shinhan-ds-finance-sw-academy': {
@@ -51,6 +79,7 @@ export const projectsEn = {
   5: {
     name: 'TypeCat - Typing sounds and a tiny desktop friend',
     period: '2026.10 ~ Present',
+    summary: 'A macOS menu bar app with typing sounds and a reactive character',
     websiteUrl: '/typecat/en/',
     overview:
       'A native macOS menu bar app where typing sounds and a desktop character react to your keystrokes. It comes with 12 built-in sounds, 4 characters, your own imported images and audio, and a timer with Pomodoro, and is getting ready for the Mac App Store.',
@@ -69,11 +98,20 @@ export const projectsEn = {
   6: {
     name: 'Focopia - A 3D online study café for focusing together',
     period: '2026.07 ~ Present',
-    highlight: '#21 on iPad · #26 on iPhone in App Store Free Productivity',
+    highlight: '#26 on iPhone · #21 on iPad in App Store Free Productivity',
+    shortName: 'Focopia',
+    summary: 'Led backend and infrastructure, built the Web, iOS, and Android clients',
+    caseStudy: {
+      problem: 'Device-to-device connections were often blocked, raising server relay cost and load',
+      solution: 'Unified a P2P → TURN → SSE three-tier transport across three platforms',
+      result: 'Only 1% of real-time traffic through the server, fallback traffic cut to 1/50',
+    },
     overview:
-      'An online study café app where friends gather in a 3D space to focus on their own tasks. Avatars show each other’s focus status, and focus time turns into records and customization rewards. It started as an AI·SW Maestro team project and launched on iOS and Android in October 2026, where it is in live operation.',
+      'Starting from the problem that focus fades when you study alone, this 3D online study café app builds on body doubling — people stay focused longer when someone is beside them. Friends gather as avatars to focus on their own tasks; avatars show each other’s focus status, and focus time turns into records and customization rewards. It started as an AI·SW Maestro team project and launched on iOS and Android in October 2026, where it is in live operation.',
     role: [
       'Led backend and infrastructure: Wrote 88% of the server commits on a three-person team and also built the clients — 213 merged backend PRs and 189 merged Web/iOS/Android client PRs',
+      'Questioning before building: When the team felt "AI makes building easy, so let’s just build," proposed writing the feature spec and IA first, then narrowed 18 candidate features to 8 core ones by our core value, derived the APIs from the spec, and shipped the MVP in two weeks without reworking the structure',
+      'Validating against users: When accuracy gains on AI focus-state detection stalled, used App Store reviews and interviews with 10 users to find where complaints clustered (reading with your head down judged as drowsy), and worked with the team to fix that case first',
       'Real-time study rooms: Unified a three-tier transport across three platforms — direct WebRTC between devices first, Cloudflare TURN relay when that is blocked, and server SSE relay as the last resort',
       'Minimal server relay: Relayed state through the server only for the peer pairs that failed to connect directly, cutting fallback traffic to about 1/50',
       'TURN cost control: Aggregated connection paths and usage every 15 minutes, with a cost guard that alerts near the monthly cap and then stops issuing new credentials',
@@ -86,16 +124,20 @@ export const projectsEn = {
     learnings: [
       'An estimated 11K+ downloads since the October 2026 launch (as of 2026.12.8)',
       'Only 1% of real-time messages go through the app server — the other 99% go over WebRTC (P2P/TURN)',
-      'Peaked at #21 on iPad and #26 on iPhone in the App Store free Productivity chart (Korea, 2026.11.30)',
+      'Peaked at #26 on iPhone and #21 on iPad in the App Store free Productivity chart (Korea, 2026.11.30)',
       '4.9 App Store rating (15 ratings)',
     ],
   },
   4: {
     name: 'RAIM Visitor Check-in System',
+    highlight: 'Built the check-in, stats, and backup flow on-site staff use, solo',
+    shortName: 'RAIM Check-in',
+    summary: 'Science museum visitor check-in · Solo project',
     overview:
       'An operations web system that collects and backs up on-site visitor entry data at the Seoul Robot & AI Museum. It combines AI face-based gender and age-group detection with manual input, and backs up Firestore data to Google Sheets automatically.',
     role: [
       'Built it solo, end to end — from requirements analysis and specs to deployment and operations',
+      'Listened to the on-site staff and chose a simple setup they can check right away in Google Sheets over a complex admin structure',
       'Added localStorage-based daily stats and a per-gallery status view so on-site staff can check entries at a glance',
       'Designed paginated reads, 500-item batch deletes, and retry logic so it runs reliably within the Firestore free tier',
       'Gave operators a PIN-protected admin dashboard and manual backup so they can handle failures themselves',
@@ -111,6 +153,8 @@ export const projectsEn = {
   1: {
     name: '🐧 Penglobe - Eco-conscious consumption platform',
     highlight: '94.4% of pilot users said it helped build green habits',
+    shortName: 'Penglobe',
+    summary: 'Turns walking and eating habits into carbon savings',
     overview:
       'A mobile platform that converts walking and eating habits into carbon savings, and links the rewards to eco-friendly purchases and donations. It turns what users do into visual feedback and rewards so green habits stick.',
     role: [
@@ -129,6 +173,9 @@ export const projectsEn = {
   },
   2: {
     name: 'Takku – Funding platform for small businesses',
+    highlight: 'Split the AI features into a FastAPI module connected to the Spring server',
+    shortName: 'Takku',
+    summary: 'Small-business funding with LLM promo copy and review summaries',
     overview:
       'A marketing platform where small business owners list funding products and use LLM-powered promo copy, review summaries, and recommendations.',
     role: [
@@ -148,6 +195,7 @@ export const projectsEn = {
   3: {
     name: 'commINUty – Location-based social networking app',
     highlight: 'Comment API response 0.271s → 0.033s',
+    summary: 'Location-verified campus community · Team lead',
     overview: 'A mobile community service that uses GPS-based location verification to help nearby users talk and share information.',
     role: [
       'As team lead, managed schedules and issues and drove key technical decisions',
