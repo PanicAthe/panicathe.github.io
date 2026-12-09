@@ -27,6 +27,12 @@ function projectImage(project) {
   return project.cardImageUrl || project.thumbnailUrl;
 }
 
+// 짧은 문구에서 가운뎃점(·)·대시(–)가 줄 맨 앞에 오지 않게 한다
+// "A · B" → 기호를 앞 단어에 붙이고, "A·B" → 점 앞뒤로 끊기지 않게 묶는다
+function keepDots(text = '') {
+  return text.replace(/ ([·–—]) /g, '\u00A0$1 ').replace(/(?<=\S)·(?=\S)/g, '\u2060·\u2060');
+}
+
 // 스크롤 위치에 맞춰 목차의 현재 항목을 표시한다
 function useActiveSection() {
   const [active, setActive] = useState(SECTION_IDS[0]);
@@ -127,7 +133,17 @@ function Overview({ docs, projects }) {
         {docs.facts.map((fact) => (
           <div key={fact.label} className="docs-fact">
             <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
+            <dd>
+              {/* "A · B" 사이에서만 줄을 바꾸고, 점은 앞 문구 끝에 붙인다 */}
+              {fact.value.split(' · ').map((part, index, parts) => (
+                <span key={part}>
+                  <span className={parts.length > 1 ? 'docs-fact__part' : undefined}>
+                    {part}
+                    {index < parts.length - 1 && ' ·'}
+                  </span>{' '}
+                </span>
+              ))}
+            </dd>
           </div>
         ))}
       </dl>
@@ -140,9 +156,9 @@ function Overview({ docs, projects }) {
             <li key={skill.title} className="docs-skill">
               <div className="docs-skill__head">
                 <h3>{skill.title}</h3>
-                {sources.length > 0 && <span className="docs-skill__source">{sources.join(' · ')}</span>}
+                {sources.length > 0 && <span className="docs-skill__source">{keepDots(sources.join(' · '))}</span>}
               </div>
-              <p>{skill.description}</p>
+              <p>{keepDots(skill.description)}</p>
             </li>
           );
         })}
@@ -168,10 +184,10 @@ function FeaturedProject({ project }) {
             </h3>
             <span className="docs-period">{project.period}</span>
           </div>
-          {project.summary && <p className="docs-featured__summary">{project.summary}</p>}
+          {project.summary && <p className="docs-featured__summary">{keepDots(project.summary)}</p>}
           <ul className="docs-badges">
             {awardLabel && <li className="docs-badge docs-badge--strong">{awardLabel}</li>}
-            {project.highlight && <li className="docs-badge">{project.highlight}</li>}
+            {project.highlight && <li className="docs-badge">{keepDots(project.highlight)}</li>}
           </ul>
           <Link className="docs-more" to={localePath(`/project/${project.id}`)}>
             {t.docs.more} <span aria-hidden="true">→</span>
@@ -182,7 +198,7 @@ function FeaturedProject({ project }) {
         {['problem', 'solution', 'result'].map((key) => (
           <div key={key} className="docs-case__item">
             <dt>{t.docs[key]}</dt>
-            <dd>{caseStudy[key]}</dd>
+            <dd>{keepDots(caseStudy[key])}</dd>
           </div>
         ))}
       </dl>
@@ -212,9 +228,9 @@ function ProjectRow({ project }) {
           <span className="docs-row__title">
             {title} <span className="docs-row__period">{project.period}</span>
           </span>
-          <span className="docs-row__summary">{project.summary || splitName(project.name).subtitle}</span>
+          <span className="docs-row__summary">{keepDots(project.summary || splitName(project.name).subtitle)}</span>
         </span>
-        {result && <span className="docs-row__result">{result}</span>}
+        {result && <span className="docs-row__result">{keepDots(result)}</span>}
         <span className="docs-row__chevron" aria-hidden="true" />
       </button>
 
@@ -306,9 +322,9 @@ function History({ awards, education, certifications, projects }) {
                 {item.date} · {item.kind === 'award' ? t.docs.awardKind : t.docs.educationKind}
               </span>
               <span className="docs-timeline__title">
-                {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+                {item.href ? <a href={item.href}>{keepDots(item.title)}</a> : keepDots(item.title)}
               </span>
-              {item.meta && <span className="docs-timeline__meta">{item.meta}</span>}
+              {item.meta && <span className="docs-timeline__meta">{keepDots(item.meta)}</span>}
             </li>
           ))}
         </ol>
@@ -318,10 +334,10 @@ function History({ awards, education, certifications, projects }) {
             {certifications.map((cert) => {
               const name = cert.linkUrl ? (
                 <a href={cert.linkUrl} {...getLinkProps(cert.linkUrl)}>
-                  {cert.name}
+                  {keepDots(cert.name)}
                 </a>
               ) : (
-                cert.name
+                keepDots(cert.name)
               );
               return (
                 <li key={cert.id} className="docs-cert">

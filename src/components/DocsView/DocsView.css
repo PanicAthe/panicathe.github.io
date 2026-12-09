@@ -24,6 +24,21 @@
   color: var(--docs-ink);
   font-size: 16px;
   line-height: 1.75;
+  /* 한국어가 단어 중간에서 끊기지 않게 하고, 마지막 줄에 한 글자만 남지 않도록 다듬는다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* 제목·짧은 한 줄 문구는 줄 길이를 고르게 나눈다 */
+.docs h1,
+.docs h2,
+.docs h3,
+.docs-badge,
+.docs-fact dd,
+.docs-row__result,
+.docs-timeline__title {
+  text-wrap: balance;
 }
 
 body[data-design='docs'] {
@@ -216,6 +231,10 @@ body[data-design='docs'] {
   padding: 16px 18px;
   border-radius: 10px;
   background: var(--docs-subtle);
+}
+
+.docs-fact__part {
+  white-space: nowrap;
 }
 
 .docs-fact dt {
@@ -443,13 +462,10 @@ body[data-design='docs'] {
 }
 
 .docs-row__period {
+  display: block;
   font-weight: 400;
   font-size: 14px;
   color: var(--docs-muted);
-}
-
-.docs-row__period::before {
-  content: '· ';
 }
 
 .docs-row__summary {
@@ -748,12 +764,21 @@ body[data-design='docs'] {
     margin-left: 0;
   }
 
-  .docs-row__period {
-    display: block;
+  /* 좁은 화면에서는 작은 썸네일을 빼고 글자에 폭을 모두 준다 */
+  .docs-row__head {
+    grid-template-columns: minmax(0, 1fr) 16px;
   }
 
-  .docs-row__period::before {
-    content: none;
+  .docs-row__image {
+    display: none;
+  }
+
+  .docs-row__result {
+    grid-column: 1 / 2;
+  }
+
+  .docs-row__chevron {
+    grid-column: 2;
   }
 }
 
