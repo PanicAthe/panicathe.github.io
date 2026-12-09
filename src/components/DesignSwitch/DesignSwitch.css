@@ -1,0 +1,37 @@
+.design-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--design-switch-track, var(--paper-deep));
+}
+
+.design-switch__option {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--design-switch-muted, var(--ink-muted));
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.design-switch__option:hover {
+  color: var(--design-switch-ink, var(--ink));
+}
+
+.design-switch__option.is-active {
+  background: var(--design-switch-thumb, var(--white));
+  color: var(--design-switch-ink, var(--ink));
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.08);
+}
+
+.design-switch__option:focus-visible {
+  outline: 2px solid var(--design-switch-focus, var(--klein));
+  outline-offset: 2px;
+}

@@ -6,6 +6,24 @@ export const profile = {
   name: '최은진',
   email: 'panicatheworks@gmail.com',
   githubUrl: 'https://github.com/PanicAthe',
+  // 문서형 디자인 첫 화면 — 수치는 아래 프로젝트·수상 데이터와 같은 값을 쓸 것
+  docs: {
+    headline: '끊기지 않는 실시간 서비스를\n설계하고 운영합니다',
+    lead: '구현이 쉬워질수록 무엇을, 왜 만드는지가 더 중요하다고 믿습니다.',
+    facts: [
+      { label: 'AI·SW마에스트로 17기', value: '우수자 인증 · 상위 10%' },
+      { label: '포코피아 성과', value: '다운로드 1.1만+ · iPhone 26위' },
+      { label: '주력', value: 'Spring Boot · AWS · Terraform' },
+      { label: '학력', value: '인천대 컴퓨터공학부 졸업' },
+    ],
+    // projectIds로 근거 프로젝트 이름을 붙인다
+    skills: [
+      { title: '문제 정의', projectIds: [6], description: '구현 전에 명세·IA로 18개 후보 기능을 핵심 8개로 좁힘' },
+      { title: '실시간 통신', projectIds: [6], description: 'P2P → TURN → SSE 3단계 전송으로 서버 경유 1%' },
+      { title: '인프라 · 비용', projectIds: [6], description: 'Terraform으로 AWS 운영, 실측 근거로 서버 사양 절반' },
+      { title: 'DB · 성능', projectIds: [3, 6], description: '인덱스·캐시로 댓글 API 0.271s → 0.033s' },
+    ],
+  },
 };
 
 // 히어로 아래 기술 띠에 흐르는 순서
@@ -13,8 +31,25 @@ export const marqueeSkills = ['Spring Boot', 'Spring Legacy', 'REST API', 'Docke
 
 export const awards = [
   {
+    id: 'swm-excellent-project',
+    name: 'AI·SW마에스트로 부산 17기',
+    label: '🏅 우수 인증 프로젝트',
+    date: '2026.12',
+    project: '포코피아 (Focopia)',
+    projectId: 6, // Focopia 프로젝트 ID
+    description: '연수 과정 최종 평가를 거쳐 포코피아가 우수 인증 프로젝트로 선정'
+  },
+  {
+    id: 'swm-excellent-trainee',
+    name: 'AI·SW마에스트로 부산 17기',
+    label: '🏅 우수자 인증',
+    date: '2026.12',
+    project: '기수 상위 10%',
+    description: '프로젝트 성과와 연수 활동 평가를 거쳐 기수 상위 10% 우수자로 인증'
+  },
+  {
     id: 'shinhan-best',
-    name: '신한 DS 금융 SW 아카데미',
+    name: '신한DS 금융 SW 아카데미',
     label: '🥇 최우수상',
     date: '2025.10',
     project: '펭글로브 (Penglobe)',
@@ -36,8 +71,8 @@ export const education = [
   {
     id: 'ai-sw-maestro-busan-17',
     name: 'AI·SW마에스트로 부산 17기',
-    label: '참여 중',
-    date: '2026.05 ~ 현재',
+    label: '수료 · 우수자 인증',
+    date: '2026.05 ~ 2026.12',
     linkUrl: 'https://www.swmaestro.ai/busan/sw/main/main.do',
     description: '팀 프로젝트로 포코피아(Focopia)를 개발해 출시·운영 중'
   },
@@ -103,6 +138,8 @@ const projectEntries = [
     hidden: true, // 포트폴리오에서 임시 숨김. 다시 공개할 때 false로 변경
     name: 'TypeCat - 타건음과 작은 데스크톱 친구',
     period: '2026.10 ~ 현재',
+    shortName: 'TypeCat', // 문서형 목차·근거 표시용 짧은 이름
+    summary: '타건음과 캐릭터가 반응하는 macOS 메뉴바 앱', // 문서형 목록의 한 줄 소개
     thumbnailUrl: '/typecat/assets/preview.png?v=2026-10',
     cardImageUrl: '/images/projects/cards/typecat.webp', // 메인 카드용 경량 썸네일
     galleryImageUrls: [],
@@ -126,16 +163,26 @@ const projectEntries = [
     id: 6,
     name: '포코피아(Focopia) - 함께 집중하는 3D 온라인 스터디 카페',
     period: '2026.07 ~ 현재',
-    highlight: 'App Store 생산성 무료 iPad 21위 · iPhone 26위', // 메인 카드에 보여줄 대표 성과 한 줄
+    highlight: 'App Store 생산성 무료 iPhone 26위 · iPad 21위', // 메인 카드에 보여줄 대표 성과 한 줄
+    shortName: '포코피아',
+    summary: '백엔드·인프라 주도, Web·iOS·Android 클라이언트 개발',
+    // 문서형 디자인에서 크게 보여줄 문제 → 해결 → 결과
+    caseStudy: {
+      problem: '기기 간 연결이 자주 막혀 서버 중계 비용·부하 증가',
+      solution: 'P2P → TURN → SSE 3단계 전송을 세 플랫폼에 통일',
+      result: '서버 경유 전송 1%, 대체 전송량 1/50',
+    },
     cardTheme: 'white', // 메인 카드 색 (klein·ink·white·stone 중 하나, 없으면 순서대로 순환)
     thumbnailUrl: '/images/projects/focopia/cover.webp',
     cardImageUrl: '/images/projects/cards/focopia.webp', // 메인 카드용 경량 썸네일
     galleryImageUrls: [],
     galleryVideoUrls: [],
     websiteUrl: 'https://www.focopia.com/',
-    overview: '친구와 3D 공간에 모여 각자의 할 일에 집중하는 온라인 스터디 카페 앱입니다. 아바타로 서로의 집중 상태를 나누고, 쌓인 집중 시간은 기록과 꾸미기 보상으로 돌려줍니다. AI·SW마에스트로 팀 프로젝트로 시작해 2026년 10월 iOS·Android로 출시하고 운영하고 있습니다.',
+    overview: '혼자 공부하면 집중이 오래가지 않는다는 문제에서 출발해, 곁에 누군가 있으면 더 오래 집중하게 되는 \'바디 더블링\'을 담은 3D 온라인 스터디 카페 앱입니다. 친구와 아바타로 서로의 집중 상태를 나누고, 쌓인 집중 시간은 기록과 꾸미기 보상으로 돌려줍니다. AI·SW마에스트로 팀 프로젝트로 시작해 2026년 10월 iOS·Android로 출시하고 운영하고 있습니다.',
     role: [
       '백엔드·인프라 주도: 3인 팀에서 서버 커밋의 88%를 맡고 클라이언트까지 개발 — 백엔드 PR 213건, Web·iOS·Android 클라이언트 PR 189건 머지',
+      '기획부터 질문: "AI로 구현이 쉬워졌으니 일단 만들자"는 분위기에서 기능 명세서와 IA를 먼저 쓰자고 제안해 18개 후보 기능을 핵심 가치 기준으로 8개로 좁히고, 명세에서 API를 도출해 구조 변경 없이 2주 만에 MVP 완성',
+      '사용자 기준 검증: AI 집중 상태 추정의 정확도 개선이 정체되자 App Store 리뷰와 사용자 10명 인터뷰로 불만이 몰린 오판(책 읽는 자세를 졸음으로 판정)을 찾아 팀과 함께 그 유형부터 보완',
       '실시간 스터디룸: 기기 간 WebRTC 직접 연결을 기본으로, 막히면 Cloudflare TURN 중계, 그래도 안 되면 서버 SSE 중계로 넘어가는 3단계 전송을 세 플랫폼에 통일',
       '서버 중계 최소화: 직접 연결에 실패한 쌍에게만 서버가 상태를 중계하도록 바꿔 대체 전송량을 약 1/50로 축소',
       'TURN 비용 관리: 연결 경로와 사용량을 15분 단위로 집계하고, 월 사용량이 상한에 가까워지면 경보 후 신규 발급을 막는 비용 가드 구성',
@@ -148,7 +195,7 @@ const projectEntries = [
     learnings: [
       '2026년 10월 출시 후 추정 다운로드 1.1만+ (2026.12.8 기준)',
       '앱 서버를 거치는 실시간 전송은 1%뿐, 나머지 99%는 WebRTC(P2P·TURN)로 전달',
-      'App Store 생산성 무료 차트 iPad 21위 · iPhone 26위 (2026.11.30, 한국)',
+      'App Store 생산성 무료 차트 iPhone 26위 · iPad 21위 (2026.11.30, 한국)',
       'App Store 평점 4.9 (15개)'
     ],
     technologies: ['Java', 'Spring Boot', 'AWS', 'Terraform', 'PostgreSQL', 'Valkey', 'WebRTC', 'SSE', 'Swift', 'Kotlin', 'React', 'Unity', 'CircleCI', 'Datadog', 'Cloudflare', 'Firebase']
@@ -157,6 +204,9 @@ const projectEntries = [
     id: 4,
     name: 'RAIM 방문자 입장 등록 시스템',
     period: '2026.01 ~ 2026.02',
+    highlight: '현장 운영자가 쓰는 입장 등록·통계·백업 흐름 1인 구축',
+    shortName: 'RAIM 입장 등록',
+    summary: '과학관 방문자 입장 시스템 · 1인 개발',
     thumbnailUrl: '/images/projects/raim/entry.png',
     cardImageUrl: '/images/projects/cards/raim.webp', // 메인 카드용 경량 썸네일
     galleryImageUrls: [
@@ -167,6 +217,7 @@ const projectEntries = [
     overview: '서울로봇인공지능과학관 현장 방문자 입장 데이터를 수집·백업하는 운영용 웹 시스템입니다. AI 얼굴 인식 기반 성별·연령대 감지와 수동 입력을 함께 제공하고, Firestore 데이터를 Google Sheets로 자동 백업하도록 구성했습니다.',
     role: [
       '1인 개발로 요구사항 분석·명세서 작성부터 배포·운영까지 전 과정 진행',
+      '현장 선생님들의 고충을 듣고 복잡한 관리 구조 대신 Google Sheets로 바로 확인하는 단순한 방식을 선택',
       'localStorage 기반 일일 통계와 관람실별 현황 화면을 구성해 현장 운영자가 입장 현황을 즉시 확인할 수 있도록 개선',
       '페이지네이션 조회, 500건 단위 배치 삭제, 재시도 로직을 적용해 Firestore 무료 한도 내에서 안정적으로 운영 가능한 구조 설계',
       'PIN 기반 관리자 대시보드와 수동 백업 기능을 제공해 운영자가 장애 상황에 직접 대응할 수 있는 범위 확장',
@@ -188,6 +239,8 @@ const projectEntries = [
     name: '🐧 Penglobe - 친환경 가치 소비 플랫폼',
     period: '2025.08 ~ 2025.09',
     highlight: '시범 운영 사용자 94.4% "친환경 습관에 도움"',
+    shortName: '펭글로브',
+    summary: '걷기·식습관을 탄소 절감량으로 바꾸는 플랫폼',
     thumbnailUrl: '/images/projects/penglobe/8.jpg',
     cardImageUrl: '/images/projects/cards/penglobe.webp', // 메인 카드용 경량 썸네일
     galleryImageUrls: [
@@ -220,7 +273,7 @@ const projectEntries = [
     ],
     learnings: [
       '시범 운영 결과, 사용자 94.4%가 친환경 습관 형성에 도움이 됐다고 응답',
-      '신한금융 SW 아카데미 최우수상 수상 — 서비스 완성도와 기술력을 인정받음',
+      '신한DS 금융 SW 아카데미 최우수상 수상 — 서비스 완성도와 기술력을 인정받음',
       '기획부터 서버·앱 개발, 실제 배포·운영까지 전 과정을 팀과 함께 경험'
     ],
     technologies: ['Java', 'Spring Boot', 'JPA', 'Swagger', 'React Native', 'Expo', 'Postman', 'TailwindCSS', 'MariaDB', 'Groq AI', 'FoodLens SDK', 'Ubuntu', 'Docker', 'GitHub', 'Figma', 'Notion', 'Slack', 'Git', 'REST API', 'JavaScript'],
@@ -234,6 +287,9 @@ const projectEntries = [
     id: 2,
     name: '딱쿠(Takku) – 소상공인 펀딩 플랫폼',
     period: '2025.06 ~ 2025.07',
+    highlight: 'FastAPI AI 모듈을 분리해 Spring 서버와 연동',
+    shortName: '딱쿠',
+    summary: 'LLM 홍보글·리뷰 요약을 갖춘 소상공인 펀딩',
     thumbnailUrl: '/images/projects/takku/takku_1.gif',
     cardImageUrl: '/images/projects/cards/takku.webp', // 메인 카드용 경량 썸네일
     galleryImageUrls: [
@@ -269,6 +325,8 @@ const projectEntries = [
     name: 'commINUty – 위치 기반 소셜 네트워킹 앱',
     period: '2023.09 ~ 2024.05',
     highlight: '댓글 조회 API 응답 0.271s → 0.033s',
+    shortName: 'commINUty',
+    summary: '위치 인증 기반 캠퍼스 커뮤니티 · 팀장',
     thumbnailUrl: 'https://panicathe.github.io/images/projects/comminuty/comINUty_Demo.mp4',
     cardImageUrl: '/images/projects/cards/comminuty.webp', // 메인 카드용 경량 썸네일
     galleryImageUrls: [],

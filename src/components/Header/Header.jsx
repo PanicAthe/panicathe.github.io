@@ -1,4 +1,5 @@
 import { useLanguage } from '../../contexts/LanguageContext';
+import DesignSwitch from '../DesignSwitch/DesignSwitch';
 import LanguageSwitch from '../LanguageSwitch/LanguageSwitch';
 import './Header.css';
 
@@ -22,6 +23,7 @@ function Header() {
           GITHUB
         </a>
         <LanguageSwitch />
+        <DesignSwitch className="header__design" />
         <a href="#contact" className="header__cta">CONTACT</a>
       </nav>
     </header>

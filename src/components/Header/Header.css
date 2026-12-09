@@ -45,6 +45,10 @@
   background-size: calc(100% - 28px) 1px;
 }
 
+.header__design {
+  font-family: var(--font-body);
+}
+
 .header__cta {
   padding: 12px 18px;
   border-radius: var(--radius-full);

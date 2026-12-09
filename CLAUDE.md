@@ -27,6 +27,8 @@ src/
     ProjectSections/   - 모달·상세 페이지 공용 섹션 (성과·역할·스택·링크·썸네일)
     Lightbox/          - 이미지 라이트박스 (상세 페이지)
     LanguageSwitch/    - KO/EN 언어 전환 링크 (헤더·상세 페이지)
+    DesignSwitch/      - 문서형/쇼케이스 디자인 전환 토글 (헤더·문서형 사이드바)
+    DocsView/          - 문서형 메인 화면 (사이드 목차 + 소개·핵심 역량 / 프로젝트 / 수상·교육·자격증)
   data/                - 포트폴리오 콘텐츠 데이터 (profile, 프로젝트, 수상, 교육, 자격증)
   contexts/            - React Context (언어, 프로젝트·모달 상태)
   utils/               - 카드·모달·상세 페이지 공용 표시 헬퍼
@@ -40,6 +42,10 @@ src/
   - 컴포넌트는 `useLanguage()`로 `t`(문구), `content`(언어별 데이터), `localePath()`(언어 주소)를 받는다
   - 한국어 콘텐츠를 고치면 `portfolio.en.js`의 같은 id 항목도 함께 고칠 것
   - 영어 프로젝트 이름은 "제목 - 부제" 형식, 수상 문장에는 수상 label 문구(이모지 제외)를 그대로 넣어야 수상 카드와 중복되지 않음
+- 메인 화면은 디자인 두 가지: 문서형(`docs`, 기본)과 쇼케이스(`showcase`, 3D 사원증이 있는 기존 디자인). `DesignContext`가 고른 값을 localStorage(`portfolio-design`)에 기억하고 `body[data-design]`에 표시함
+  - 두 디자인은 같은 데이터를 쓰므로 콘텐츠를 고치면 양쪽 화면을 모두 확인할 것
+  - 문서형 전용 데이터: `profile.docs`(헤드라인·요약 지표·핵심 역량), 프로젝트의 `shortName`(목차용 짧은 이름)·`summary`(한 줄 요약)·`caseStudy`(문제·해결·결과, 있으면 대표 프로젝트로 크게 표시) — 영어는 `portfolio.en.js`에도 함께 적을 것
+  - 프로젝트 클릭: 문서형은 줄이 펼쳐지고 상세 페이지 링크, 쇼케이스는 모달
 - 메인 화면은 섹션 기반 단일 페이지이고 프로젝트 상세는 `/project/:projectId` 라우트를 사용 (영어는 앞에 `/en`)
 - 모달 UX와 상세 페이지 UX가 함께 존재하므로 둘 중 하나를 건드리면 다른 쪽 영향도 확인
 - 메인 카드는 `cardImageUrl`(경량 WebP), 모달·상세 페이지는 `thumbnailUrl`과 갤러리 원본을 사용함
